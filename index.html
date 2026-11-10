@@ -1,13 +1,19 @@
-@@ -1,721 +1,721 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 <head>
   <!-- ==================================================
        INFORMASJON OM NETTSIDEN
        ================================================== -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Porteføljen til Henry Chen – materialvitenskap, maskiningeniørfag, ferdigheter og prosjekter.">
+  <meta name="description" content="Porteføljen til Henry Chen – maskiningeniørstudent ved OsloMet med mastergrad i materialvitenskap og tre års erfaring fra FoU.">
+  <meta name="theme-color" content="#0b1020">
+
+  <!-- Forhåndsvisning når siden deles (LinkedIn, Slack osv.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Henry Chen | Portefølje">
+  <meta property="og:description" content="Maskiningeniørstudent ved OsloMet med bakgrunn i materialvitenskap og FoU.">
+
   <title>Henry Chen | Portefølje</title>
 
   <style>
@@ -15,6 +21,7 @@
        FARGER
        ================================================== */
     :root {
+      color-scheme: dark;
       --bakgrunn: #0b1020;
       --kort: #151d32;
       --tekst: #f4f6fb;
@@ -34,6 +41,17 @@
       scroll-behavior: smooth;
     }
 
+    /* Slår av animert rulling for de som har bedt om mindre bevegelse */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+
     body {
       margin: 0;
       background: var(--bakgrunn);
@@ -44,10 +62,18 @@
 
     a {
       color: var(--aksent);
+      text-underline-offset: 3px;
     }
 
     a:hover {
       color: #fff;
+    }
+
+    /* Tydelig markering ved tastaturnavigasjon */
+    a:focus-visible {
+      outline: 2px solid var(--aksent);
+      outline-offset: 3px;
+      border-radius: 4px;
     }
 
     .container {
@@ -55,8 +81,27 @@
       margin: 0 auto;
     }
 
+    /* Lenke som bare vises ved tastaturnavigasjon */
+    .hopp-lenke {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--aksent);
+      color: #09231d;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hopp-lenke:focus {
+      top: 12px;
+      color: #09231d;
+    }
+
     /* ==================================================
-       TOPPMENY – BLIR SYNLIG NÅR DU BLAR
+       TOPPMENY – FØLGER MED NÅR DU BLAR
        ================================================== */
     header {
       position: sticky;
@@ -68,17 +113,15 @@
 
     nav {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 8px 20px;
       padding: 15px 0;
     }
 
     .logo {
-      /*
       color: var(--tekst);
-      */
-      color: var(--dempet);
       font-size: 1.2rem;
       font-weight: 800;
       text-decoration: none;
@@ -87,7 +130,7 @@
     .nav-lenker {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 6px 18px;
     }
 
     .nav-lenker a {
@@ -102,6 +145,10 @@
     /* ==================================================
        ØVERSTE DEL / INTRODUKSJON
        ================================================== */
+    .hero {
+      padding: 80px 0 20px;
+    }
+
     .hero-content {
       display: flex;
       align-items: center;
@@ -113,69 +160,29 @@
       flex: 1;
     }
 
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.4rem, 6vw, 3.75rem);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+
+    .hero-subtitle {
+      max-width: 560px;
+      margin: 0;
+      color: var(--dempet);
+      font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+      line-height: 1.45;
+    }
+
     .headshot {
       width: 280px;
       height: 280px;
       border-radius: 50%;
       object-fit: cover;
       border: 4px solid var(--aksent);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
       flex-shrink: 0;
-    }
-
-    @media (max-width: 800px) {
-      .hero-content {
-        flex-direction: column-reverse;
-        text-align: center;
-      }
-
-      .headshot {
-        width: 220px;
-        height: 220px;
-      }
-
-      .hero p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .knapper {
-        justify-content: center;
-      }
-    }
-
-    .hero {
-      padding: 70px 0 10px;
-      padding: 80px 0 20px;
-    }
-
-    .hero-subtitle {
-    font-size: 1.50rem;
-    color: #c9c9c9;
-    margin-top: 0.5rem;
-    margin-bottom: 2rem;
-    }
-
-    .eyebrow {
-      color: var(--aksent);
-      font-size: .85rem;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 900px;
-      margin: 16px 0;
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      line-height: 1.15;
-      letter-spacing: -.04em;
-    }
-
-    .hero p {
-      max-width: 680px;
-      color: var(--dempet);
-      font-size: 1.15rem;
     }
 
     /* ==================================================
@@ -197,6 +204,7 @@
       color: #09231d;
       font-weight: 700;
       text-decoration: none;
+      transition: background-color .15s, color .15s;
     }
 
     .knapp:hover {
@@ -219,12 +227,13 @@
        ================================================== */
     section {
       padding: 65px 0;
-      scroll-margin-top: 90px;
+      scroll-margin-top: 80px;
     }
 
     h2 {
       margin: 0 0 22px;
       font-size: 2rem;
+      letter-spacing: -.02em;
     }
 
     .intro {
@@ -234,16 +243,15 @@
 
     #om p {
       max-width: 750px;
-      font-size: 1.1rem;
-      margin-bottom: 0.9rem;
+      margin: 0 0 0.9rem;
       color: var(--dempet);
+      font-size: 1.1rem;
     }
 
     /* ==================================================
        KORT – BRUKES TIL FERDIGHETER OG PROSJEKTER
        ================================================== */
     .kort {
-      max-width: 850px;
       margin-top: 28px;
       padding: 26px;
       border: 1px solid var(--kant);
@@ -254,9 +262,12 @@
     .kort h3 {
       margin: 0 0 8px;
       font-size: 1.4rem;
+      line-height: 1.3;
     }
 
+    /* Begrenser linjelengden så teksten er lett å lese */
     .kort p {
+      max-width: 75ch;
       color: var(--dempet);
     }
 
@@ -271,7 +282,6 @@
     }
 
     .ferdigheter-grid .kort {
-      max-width: none;
       margin-top: 0;
     }
 
@@ -298,13 +308,15 @@
     }
 
     /* ==================================================
-       MERKELAPPER OG PROSJEKTBILDER
+       MERKELAPPER, PROSJEKTLENKER OG PROSJEKTBILDER
        ================================================== */
     .tagger {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin: 20px 0;
+      padding: 0;
+      list-style: none;
     }
 
     .tag {
@@ -313,6 +325,21 @@
       border-radius: 999px;
       color: var(--dempet);
       font-size: .85rem;
+    }
+
+    .prosjektlenker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 28px;
+      font-weight: 600;
+    }
+
+    .prosjektlenker a {
+      text-decoration: none;
+    }
+
+    .prosjektlenker a:hover {
+      text-decoration: underline;
     }
 
     .prosjektbilder {
@@ -334,6 +361,15 @@
     }
 
     /* ==================================================
+       KONTAKT
+       ================================================== */
+    .epost {
+      margin-top: 18px;
+      color: var(--dempet);
+      font-size: .95rem;
+    }
+
+    /* ==================================================
        BUNNTEKST
        ================================================== */
     footer {
@@ -344,33 +380,83 @@
       font-size: .9rem;
     }
 
+    .footer-innhold {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 20px;
+    }
+
+    .footer-lenker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+
+    .footer-lenker a {
+      color: var(--dempet);
+      text-decoration: none;
+    }
+
+    .footer-lenker a:hover {
+      color: #fff;
+    }
+
     /* ==================================================
-       MOBIL
+       NETTBRETT OG MOBIL
        ================================================== */
-    @media (max-width: 600px) {
-      nav {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
+    @media (max-width: 800px) {
       .hero {
-        padding: 75px 0;
+        padding: 50px 0 10px;
       }
 
+      .hero-content {
+        flex-direction: column-reverse;
+        gap: 32px;
+        text-align: center;
+      }
+
+      .headshot {
+        width: 220px;
+        height: 220px;
+      }
+
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .knapper {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 600px) {
       section {
-        scroll-margin-top: 140px;
+        padding: 48px 0;
+        scroll-margin-top: 110px;
+      }
+
+      .kort {
+        padding: 20px;
+      }
+
+      .prosjektbilder img {
+        height: 240px;
       }
     }
   </style>
 </head>
 
 <body>
+  <a class="hopp-lenke" href="#innhold">Hopp til innhold</a>
+
   <!-- ==================================================
        TOPPMENY
        ================================================== -->
   <header>
     <nav class="container" aria-label="Hovedmeny">
-      <a class="logo" href="#">Forside</a>
+      <a class="logo" href="#">Henry Chen</a>
 
       <div class="nav-lenker">
         <a href="#om">Om meg</a>
@@ -381,7 +467,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="innhold">
     <div class="container">
 
       <!-- ==================================================
@@ -391,12 +477,6 @@
         <div class="hero-content">
 
           <div class="hero-tekst">
-            <div class="eyebrow">
-              <!--
-              MATERIAL SCIENTIST → MECHANICAL ENGINEER
-              -->
-            </div>
-
             <h1>Henry Chen</h1>
 
             <p class="hero-subtitle">
@@ -425,28 +505,31 @@
 
           <img
             src="headshot.jpg"
-            alt="Henry Chen"
+            alt="Portrett av Henry Chen"
             class="headshot"
+            width="280"
+            height="280"
           >
 
         </div>
       </section>
 
       <!-- ==================================================
-   OM MEG
-   ================================================== -->
+           OM MEG
+           ================================================== -->
       <section id="om">
         <h2>Litt om meg</h2>
 
         <p>Jeg heter Henry, er 28 år og kommer fra Bærum.</p>
 
         <p>
-          Jeg har en mastergrad i materialvitenskap for energi- og nanoteknologi fra UiO, 
+          Jeg har en mastergrad i materialvitenskap for energi- og nanoteknologi fra UiO,
           samt tre års erfaring innen forskning og utvikling (FoU).
         </p>
 
         <p>
-          I dag studerer jeg maskiningeniør ved OsloMet, med særlig interesse for mekatronikk, produktutvikling og automatisering.
+          I dag studerer jeg til maskiningeniør ved OsloMet, med særlig interesse for
+          mekatronikk, produktutvikling og automatisering.
         </p>
       </section>
 
@@ -457,7 +540,7 @@
         <h2>Ferdigheter</h2>
         <p class="intro">
           Metoder og verktøy jeg har jobbet med innen materialvitenskap,
-          beregning, design og produksjon.
+          simulering, design og produksjon.
         </p>
 
         <div class="ferdigheter-grid">
@@ -479,7 +562,7 @@
               <ul>
                 <li>SEM – skanningelektronmikroskopi</li>
                 <li>XRD – røntgendiffraksjon</li>
-                <li>TGA – Termogravimetri</li>
+                <li>TGA – termogravimetri</li>
                 <li>Dilatometri</li>
               </ul>
             </div>
@@ -493,7 +576,7 @@
             </div>
           </article>
 
-          <!-- KORT 2: BEREGNING OG DATA -->
+          <!-- KORT 2: SIMULERING OG DATA -->
           <article class="kort">
             <h3>Simulering og data</h3>
 
@@ -506,16 +589,15 @@
             </div>
 
             <div class="ferdighet-gruppe">
-              <h4>Design of Experiments (DoE)</h4>
+              <h4>Forsøksdesign (DoE)</h4>
               <ul>
                 <li>Prosessoptimalisering og statistisk analyse</li>
                 <li>Prediktiv modellering med MLR og PLS</li>
-
               </ul>
             </div>
 
             <div class="ferdighet-gruppe">
-              <h4>Python-Programmering</h4>
+              <h4>Python-programmering</h4>
               <ul>
                 <li>Objektorientert programmering (OOP)</li>
                 <li>Databehandling og utforskende dataanalyse</li>
@@ -545,12 +627,11 @@
             </div>
 
             <div class="ferdighet-gruppe">
-              <h4>Laser kutting</h4>
+              <h4>Laserkutting</h4>
               <ul>
-                <li>Epilog laser cutter</li>
+                <li>Epilog laserkutter</li>
               </ul>
             </div>
-
           </article>
         </div>
       </section>
@@ -564,106 +645,104 @@
 
         <!-- PROSJEKT 1: MASTEROPPGAVE -->
         <article class="kort">
-          <h3>Masteroppgave (60 studiepoeng) ved Elektrokjemigruppen, Universitetet i Oslo</h3>
           <h3>Masteroppgave (60 studiepoeng) ved Elektrokjemigruppen, UiO</h3>
 
           <p>
-            Masteroppgaven fokuserte på utvikling og karakterisering av protonledende keramikk for brenselceller. 
-            Denne typen elektrolytter muliggjør drift ved 400–600 °C, betydelig lavere enn konvensjonelle oksidion-ledende brenselceller, 
-            og kan dermed bidra til lavere materialkostnader og økt levetid.
+            Masteroppgaven fokuserte på utvikling og karakterisering av protonledende keramikk for brenselceller.
+            Denne typen elektrolytter muliggjør drift ved 400–600 °C, betydelig lavere enn konvensjonelle
+            oksidionledende brenselceller, og kan dermed bidra til lavere materialkostnader og økt levetid.
           </p>
 
           <p>
-            Arbeidet omfattet materialsyntese, optimalisering av sintringsprosesser og karakterisering ved hjelp av XRD, SEM, TGA og elektrokjemisk impedansspektroskopi (EIS).
+            Arbeidet omfattet materialsyntese, optimalisering av sintringsprosesser og karakterisering ved hjelp av
+            XRD, SEM, TGA og elektrokjemisk impedansspektroskopi (EIS).
           </p>
 
-          <div class="tagger" aria-label="Temaer">
-            <span class="tag">Materialvitenskap</span>
-            <span class="tag">Protonkeramiske brenselceller</span>
-            <span class="tag">Elektrokjemi</span>
-          </div>
+          <ul class="tagger" aria-label="Temaer">
+            <li class="tag">Materialvitenskap</li>
+            <li class="tag">Protonkeramiske brenselceller</li>
+            <li class="tag">Elektrokjemi</li>
+          </ul>
 
           <div class="prosjektlenker">
-            <a href="https://nva.sikt.no/registration/0198cc8d4ff1-b7263c96-d4c1-4e66-bd8b-b4d188563348">
+            <a href="https://nva.sikt.no/registration/0198cc8d4ff1-b7263c96-d4c1-4e66-bd8b-b4d188563348" target="_blank" rel="noopener noreferrer">
               Les masteroppgaven →
             </a>
-            <br>
             <a href="master-plakat.jpg" target="_blank" rel="noopener noreferrer">
               Se forskningsplakaten →
             </a>
           </div>
 
-          <!-- De to eksisterende bildene -->
           <div class="prosjektbilder">
-            <img src="master-1.png" alt="Bilde fra masteroppgaven ved Elektrokjemigruppen på UiO">
-            <img src="master-2.png" alt="Et annet bilde fra masteroppgaven">
+            <img src="master-1.png" alt="Bilde fra masteroppgaven ved Elektrokjemigruppen på UiO" loading="lazy">
+            <img src="master-2.png" alt="Et annet bilde fra masteroppgaven" loading="lazy">
           </div>
-    </article>
+        </article>
 
-        <!-- PROSJEKT: RADONPREDIKSJON MED MASKINLÆRING -->
+        <!-- PROSJEKT 2: RADONPREDIKSJON MED MASKINLÆRING -->
         <article class="kort">
           <h3>Radonprediksjon med maskinlæring</h3>
 
           <p>
             Prosjektet undersøkte om innendørs radonkonsentrasjon kunne predikeres fra miljøsensorer som målte
-            CO₂, temperatur, luftfuktighet, VOC, trykk og partikkelnivåer. 
+            CO₂, temperatur, luftfuktighet, VOC, trykk og partikkelnivåer.
             Datasettet besto av omtrent 96 000 målinger som ble behandlet og analysert i Python.
           </p>
 
           <p>
-            En XGBoost-modell ble trent til å predikere radonnivåer fra 
-            sensordata og oppnådde en R²-score på 0,915. 
-            SHAP-analyse ble brukt for å identifisere hvilke variabler 
-            som hadde størst innvirkning på modellens prediksjoner.
+            En XGBoost-modell ble trent til å predikere radonnivåer fra sensordata og oppnådde en R²-score på 0,915.
+            SHAP-analyse ble brukt for å identifisere hvilke variabler som hadde størst innvirkning på modellens prediksjoner.
           </p>
 
-          <div class="tagger" aria-label="Temaer">
-            <span class="tag">Python</span>
-            <span class="tag">XGBoost</span>
-            <span class="tag">SHAP</span>
-          </div>
+          <ul class="tagger" aria-label="Temaer">
+            <li class="tag">Python</li>
+            <li class="tag">XGBoost</li>
+            <li class="tag">SHAP</li>
+          </ul>
 
-          <p class="prosjektlenke">
+          <div class="prosjektlenker">
             <a href="https://github.com/henlyy6/Radon-Predictive-Modeling" target="_blank" rel="noopener noreferrer">
               Se prosjektet på GitHub →
             </a>
-          </p>
+          </div>
 
           <div class="prosjektbilder">
-            <img src="radon-1.jpg" alt="Feature importance fra XGBoost-modellen">
-            <img src="radon-2.jpg" alt="SHAP-analyse av radonprediksjon">
+            <img src="radon-1.jpg" alt="Feature importance fra XGBoost-modellen" loading="lazy">
+            <img src="radon-2.jpg" alt="SHAP-analyse av radonprediksjon" loading="lazy">
           </div>
         </article>
 
-        <!-- PROSJEKT 2: KRANPROSJEKT -->
+        <!-- PROSJEKT 3: KRANPROSJEKT -->
         <article class="kort">
           <h3>Kranprosjekt</h3>
 
-<p>
-Oppgaven var å utvikle en lettvektskran som kunne løfte 5 kg ved hjelp av en maksimal inngangskraft på 6 N. 
-Etter å ha undersøkt ulike konsepter ble en løsning basert på en Chinese Windlass og trinseblokk valgt for å oppnå høy mekanisk utveksling med en enkel og robust konstruksjon.
-</p>
+          <p>
+            Oppgaven var å utvikle en lettvektskran som kunne løfte 5 kg ved hjelp av en maksimal inngangskraft på 6 N.
+            Etter å ha undersøkt ulike konsepter ble en løsning basert på en differensialvinsj (Chinese windlass) og
+            trinseblokk valgt for å oppnå høy mekanisk utveksling med en enkel og robust konstruksjon.
+          </p>
 
-<p>
-  Konstruksjonen ble modellert i CAD, hvor vinsjkomponentene ble 3D-printet i PLA og bærestrukturen laserskåret ved Makerspace OsloMet. 
-  Den ferdige kranen oppfylte alle krav til løftekapasitet, kraft og dimensjoner, og prosjektet ble vurdert til karakter A.
-</p>
+          <p>
+            Konstruksjonen ble modellert i CAD. Vinsjkomponentene ble 3D-printet i PLA, og bærestrukturen ble
+            laserskåret ved Makerspace OsloMet.
+            Den ferdige kranen oppfylte alle krav til løftekapasitet, kraft og dimensjoner, og prosjektet ble vurdert til karakter A.
+          </p>
 
-          <div class="tagger" aria-label="Temaer">
-            <span class="tag">Konstruksjon</span>
-            <span class="tag">Mekanikk</span>
-            <span class="tag">Problemløsning</span>
-          </div>
+          <ul class="tagger" aria-label="Temaer">
+            <li class="tag">Konstruksjon</li>
+            <li class="tag">Mekanikk</li>
+            <li class="tag">Problemløsning</li>
+          </ul>
 
-          <p class="prosjektlenke">
+          <div class="prosjektlenker">
             <a href="https://www.printables.com/model/1550343-chinese-windlass" target="_blank" rel="noopener noreferrer">
               Se designet og 3D-modellen →
             </a>
-          </p>
+          </div>
 
           <div class="prosjektbilder">
-            <img src="kran-1.jpg" alt="Oversiktsbilde av kranen fra Kranprosjektet">
-            <img src="kran-2.jpg" alt="Detaljbilde av kranens konstruksjon">
+            <img src="kran-1.jpg" alt="Oversiktsbilde av kranen fra kranprosjektet" loading="lazy">
+            <img src="kran-2.jpg" alt="Detaljbilde av kranens konstruksjon" loading="lazy">
           </div>
         </article>
 
@@ -672,8 +751,9 @@ Etter å ha undersøkt ulike konsepter ble en løsning basert på en Chinese Win
           <h3>Støvsugerprosjekt</h3>
 
           <p>
-            Oppgaven var å utvikle et produksjonsklart designkonsept for en håndholdt støvsuger. 
-            Gjennom konseptutvikling, komponentvalg og tekniske beregninger ble løsningen dimensjonert med fokus på sugeevne, batteritid, produksjonsvennlighet og kostnad.
+            Oppgaven var å utvikle et produksjonsklart designkonsept for en håndholdt støvsuger.
+            Gjennom konseptutvikling, komponentvalg og tekniske beregninger ble løsningen dimensjonert med fokus på
+            sugeevne, batteritid, produksjonsvennlighet og kostnad.
           </p>
 
           <p>
@@ -681,21 +761,21 @@ Etter å ha undersøkt ulike konsepter ble en løsning basert på en Chinese Win
             Den ferdige løsningen oppfylte prosjektkravene og ble vurdert til karakter A.
           </p>
 
-          <div class="tagger" aria-label="Temaer">
-            <span class="tag">Produktdesign</span>
-            <span class="tag">DFM</span>
-            <span class="tag">DFMEA</span>
+          <ul class="tagger" aria-label="Temaer">
+            <li class="tag">Produktdesign</li>
+            <li class="tag">DFM</li>
+            <li class="tag">DFMEA</li>
+          </ul>
+
+          <div class="prosjektlenker">
+            <a href="Stovsuger_report.pdf" target="_blank" rel="noopener noreferrer">
+              Se prosjektrapporten →
+            </a>
           </div>
 
-          <p class="prosjektlenke">
-          <a href="Stovsuger_report.pdf" target="_blank" rel="noopener noreferrer">
-            Se prosjektrapport →
-          </a>
-          </p>
-
           <div class="prosjektbilder">
-            <img src="stovsuger-1.jpg" alt="Oversiktsbilde av designet for støvsugeren">
-            <img src="stovsuger-2.jpg" alt="Detaljbilde fra støvsugerprosjektet">
+            <img src="stovsuger-1.jpg" alt="Oversiktsbilde av designet for støvsugeren" loading="lazy">
+            <img src="stovsuger-2.jpg" alt="Detaljbilde fra støvsugerprosjektet" loading="lazy">
           </div>
         </article>
       </section>
@@ -711,7 +791,27 @@ Etter å ha undersøkt ulike konsepter ble en løsning basert på en Chinese Win
           Send meg gjerne en e-post.
         </p>
 
-        <a class="knapp" href="mailto:henrychens@outlook.com">Send e-post</a>
+        <div class="knapper">
+          <a class="knapp" href="mailto:henrychens@outlook.com">Send e-post</a>
+
+          <a class="knapp sekundaer"
+             href="https://www.linkedin.com/in/hc6/"
+             target="_blank"
+             rel="noopener noreferrer">
+            LinkedIn
+          </a>
+
+          <a class="knapp sekundaer"
+             href="https://github.com/henlyy6"
+             target="_blank"
+             rel="noopener noreferrer">
+            GitHub
+          </a>
+        </div>
+
+        <p class="epost">
+          Eller skriv direkte til <a href="mailto:henrychens@outlook.com">henrychens@outlook.com</a>
+        </p>
       </section>
     </div>
   </main>
@@ -720,4 +820,15 @@ Etter å ha undersøkt ulike konsepter ble en løsning basert på en Chinese Win
        BUNNTEKST
        ================================================== -->
   <footer>
-    <div class="container">© 2026 Henry Chen.</div
+    <div class="container footer-innhold">
+      <span>© 2026 Henry Chen</span>
+
+      <div class="footer-lenker">
+        <a href="mailto:henrychens@outlook.com">E-post</a>
+        <a href="https://www.linkedin.com/in/hc6/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/henlyy6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
